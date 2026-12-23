@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI体験ページ</title>
+<meta name="claude:search" content="はじめてChatGPTを使う人のための体験ページ。お手本の質問をコピーする、選ぶだけでパン屋のお知らせ文のお願い文をつくる、文章のまちがいを3つ見つける、の3つの体験ができる。黄色と紺の大きな文字のワークシート、プロンプト練習教材。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFEFA,#161D36);--ink:light-dark(#23305A,#F6F2E4);--sun:light-dark(#FFD95A,#E9BE38);--soft:light-dark(#FFF0BD,#27325A);--ok:light-dark(#0A6B66,#6FD6CB);--no:light-dark(#B8321C,#FF9C86);--line:light-dark(#23305A,#8E9AC8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 'BIZ UDPGothic',Meiryo,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Zen Maru Gothic',Meiryo,sans-serif;font-weight:900;line-height:1.3;margin:0;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4.4vw,38px)}h3{font-size:21px}p{margin:0}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}.in{max-width:1040px;margin:auto}
+.sun{background:var(--sun);color:#23305A}
+button,select{font:inherit;min-height:48px;border-radius:14px}
+button{border:0;background:#23305A;color:#FFFEFA;font-weight:700;padding:10px 24px;cursor:pointer}
+button.done{background:#0A6B66}
+:focus-visible{outline:4px solid #0A6B66;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;align-items:center}
+.go{display:inline-block;margin-top:20px;background:#23305A;color:#FFFEFA;font-weight:700;padding:12px 26px;border-radius:14px;text-decoration:none}
+.talk p{font-weight:700;font-size:20px;padding:18px 24px;width:fit-content;max-width:90%}
+.talk .me{background:#23305A;color:#FFFEFA;border-radius:28px 28px 6px 28px;margin-left:auto}
+.talk .ai{background:#FFFEFA;border-radius:28px 28px 28px 6px;margin-top:14px}
+.note{background:#23305A;color:#FFFEFA}.note p{font-weight:700}
+</style>
+<header class="band sun hero"><div class="in">
+<div><h1>AI体験ページ</h1><p style="margin-top:14px;font-size:20px">文をコピーして、<br>ChatGPTに送ってみましょう。</p><a class="go" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTをひらく</a></div>
+<div class="talk"><p class="me">しりとりをしましょう</p><p class="ai">いいですね。りんご！</p></div>
+</div></header>
+<div class="band note" style="padding-block:20px"><div class="in"><p>ChatGPTに、本名・住所・電話番号・パスワードは入れません。</p></div></div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:24px}
+.card{background:var(--soft);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card button{margin-top:auto;align-self:flex-start}
+.more{margin-top:32px}.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.chips button{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.chips button.done{background:#0A6B66;color:#FFFEFA}
+</style>
+<main>
+<section class="band"><div class="in">
+<h2>体験1　AIにきいてみよう</h2><p style="margin-top:8px">気になるものを1つ選んで、ChatGPTに送ってください。</p>
+<div class="cards" id="ask"></div>
+<div class="more"><h3>返事がきたら、つづけて送ってみよう</h3><div class="chips" id="more1"></div></div>
+</div></section>
+
+<style>
+.make{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:24px}
+.make label{display:block;font-weight:700;margin-bottom:16px}
+.make select{display:block;width:100%;margin-top:6px;padding:8px 14px;border:2px solid #23305A;background:#FFFEFA;color:#23305A;font-weight:400}
+.out{background:#FFFEFA;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.out p{white-space:pre-line}.out button{align-self:flex-start}
+.sun .chips button:not(.done){background:#FFFEFA;color:#23305A;border-color:#23305A}
+</style>
+<section class="band sun"><div class="in">
+<h2>体験2　お店のお知らせ文をつくろう</h2><p style="margin-top:8px">あなたはパン屋さんのお知らせ係です。えらぶと、ChatGPTへのお願いの文ができます。</p>
+<div class="make"><div>
+<label>なにを売る？<select id="item"><option>りんごのデニッシュ</option><option>あつあつカレーパン</option><option>ふわふわ食パン</option><option>いちごのクリームパン</option></select></label>
+<label>だれに読んでほしい？<select id="who"><option>近所の家族</option><option>仕事帰りの人</option><option>学生</option><option>はじめて来るお客さん</option></select></label>
+<label>どんなふうに？<select id="mood"><option>やさしく</option><option>元気に</option><option>おしゃれに</option><option>おもしろく</option></select></label>
+<label>長さは？<select id="len"><option>50字くらい</option><option selected>100字くらい</option><option>200字くらい</option></select></label>
+</div><div class="out"><h3>お願いの文</h3><p id="made" aria-live="polite"></p><button id="copymade">この文をコピー</button></div></div>
+<div class="more"><h3>できたら、なおしてもらおう</h3><div class="chips" id="more2"></div></div>
+</div></section>
+
+<style>
+.memo{background:var(--soft);border-radius:22px;padding:24px}
+.memo p{font-size:20px;font-weight:700}
+.find{border:3px solid var(--line);border-radius:22px;padding:24px}
+.find p{font-size:20px;line-height:2.3}
+.find button{all:unset;cursor:pointer;line-height:1.5;border-radius:6px 6px 0 0;padding:4px 6px;margin-inline:3px;border-bottom:3px dotted var(--line)}
+.find button:focus-visible{outline:4px solid var(--ok)}
+.find button.hit{background:#B8321C;color:#fff;border-bottom-color:#B8321C;font-weight:700}
+.find button.fine{border-bottom:3px solid var(--ok);color:var(--ok)}
+#msg{margin-top:20px;font-weight:700;font-size:20px;min-height:3.5em}
+</style>
+<section class="band"><div class="in">
+<h2>体験3　まちがいを3つ見つけよう</h2><p style="margin-top:8px">メモとちがうところを、文章の中から押してください。練習用につくった文章です。</p>
+<div class="cards"><div class="memo"><h3>お店のメモ（正しい）</h3><p style="margin-top:12px">りんごのデニッシュ<br>1個 280円<br>土曜日 朝10時から<br>30個限定</p></div>
+<div class="find"><h3>できあがった文章</h3><p id="text"></p></div></div>
+<p id="msg" aria-live="polite">見つけた数：0 / 3</p>
+<button id="again">もう一度やる</button>
+</div></section>
+</main>
+<footer class="band note"><div class="in"><h2>AIの文章は、人の目でたしかめる</h2><p style="margin-top:12px">とくに、数字・日にち・名前。まよったら、スタッフに聞いてください。</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const copy=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);let ok=true;
+ try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
+ b.textContent=ok?'コピーしました':'文を長押しでコピーしてください';b.classList.toggle('done',ok);clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent=o;b.classList.remove('done')},2500)};
+const ask=[['ごはん','キャベツと卵があります。10分でできる料理を1つ教えてください。'],['気分転換','家でできる気分転換を、3つ教えてください。'],['あそび','しりとりをしましょう。最初の言葉は「りんご」です。'],['クイズ','動物のかんたんなクイズを1問出してください。答えは、わたしが答えたあとに教えてください。'],['おはなし','猫が主人公の短いお話を、200字くらいで書いてください。'],['AIのこと','AIとは何ですか。はじめての人にもわかる言葉で、3行で教えてください。']];
+$('ask').innerHTML=ask.map(a=>`<div class="card"><h3>${a[0]}</h3><p>${a[1]}</p><button>コピー</button></div>`).join('');
+$('ask').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>copy(b,ask[i][1]));
+const chips=(id,l)=>{$(id).innerHTML=l.map(t=>`<button>${t}</button>`).join('');$(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>copy(b,l[i]))};
+chips('more1',['もっとかんたんに教えてください','ほかにはありますか？','くわしく教えてください']);
+chips('more2',['半分の長さにしてください','もっと元気な感じにしてください','タイトルを3つ考えてください']);
+const f=['item','who','mood','len'],key='ai-taiken';
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');f.forEach(i=>{if([...$(i).options].some(o=>o.value===s[i]))$(i).value=s[i]})}catch{}
+const make=()=>{$('made').textContent=`パン屋のお知らせ文を書いてください。\n・商品：${$('item').value}\n・値段：1個280円\n・発売：今週の土曜日、朝10時から\n・数：30個限定\n・読む人：${$('who').value}\n・雰囲気：${$('mood').value}\n・長さ：${$('len').value}`;
+ try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(f.map(i=>[i,$(i).value]))))}catch{}};
+f.forEach(i=>$(i).onchange=make);make();$('copymade').onclick=e=>copy(e.currentTarget,$('made').textContent);
+const parts=['ふんわり甘い「',['りんごのデニッシュ'],'」が、今週の',['日曜日','土曜日'],'に新登場！',['朝10時'],'から、1個',['230円','280円'],'で販売します。',['50個','30個'],'限定なので、お早めにどうぞ。'];
+const start=()=>{let n=0;$('msg').textContent='見つけた数：0 / 3';$('text').innerHTML=parts.map((p,i)=>Array.isArray(p)?`<button data-i="${i}">${p[0]}</button>`:p).join('');
+ $('text').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.className)return;const p=parts[b.dataset.i];
+  if(p[1]){n++;b.className='hit';$('msg').textContent=`見つけました！「${p[0]}」は、正しくは「${p[1]}」です。`+(n===3?' 3つぜんぶ見つかりました！':` 見つけた数：${n} / 3`)}
+  else{b.className='fine';$('msg').textContent=`「${p[0]}」は、メモと同じで合っています。見つけた数：${n} / 3`}})};
+start();$('again').onclick=start;
+}
+</script></body></html>
